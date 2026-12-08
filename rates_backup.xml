@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- https://www.cbr.ru/currency_base/daily/?UniDbQuery.Posted=True&amp;UniDbQuery.To=08.12.2026 -->
+<ValCurs Date="08.12.2026">
+    <Valute><CharCode>USD</CharCode><Nominal>1</Nominal><Value>83,2502</Value></Valute>
+    <Valute><CharCode>EUR</CharCode><Nominal>1</Nominal><Value>89,9185</Value></Valute>
+    <Valute><CharCode>CNY</CharCode><Nominal>1</Nominal><Value>12,4330</Value></Valute>
+</ValCurs>
