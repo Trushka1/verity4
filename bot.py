@@ -3,10 +3,44 @@ import os
 
 from telegram.ext import Application, MessageHandler, filters
 
+from finance import deposit, loan, money, read_calculation
+
+
+HELP = (
+    "Финансовый калькулятор\n"
+    "/deposit 10000 12 12 — вклад\n"
+    "/loan 120000 0 12 — кредит\n"
+)
 
 
 async def receive_text(update, context):
-    await update.message.reply_text("Привет! Это финансовый калькулятор.")
+    words = update.message.text.split()
+    action = words[0].lstrip("/").split("@")[0].lower() if words else ""
+    try:
+        answer = make_answer(action, words[1:])
+    except ValueError as error:
+        answer = f"Ошибка: {error}"
+    await update.message.reply_text(answer)
+
+
+def make_answer(action, args):
+    if action in ("deposit", "loan"):
+        if not args:
+            return f"/{action} 10000 12 12 — сумма, годовая ставка и срок в месяцах."
+        return calculation_text(action, args, "RUB")
+    return HELP
+
+
+def calculation_text(action, args, currency):
+    amount, rate, months = read_calculation(args, f"/{action} 10000 12 12")
+    if action == "deposit":
+        total, interest = deposit(amount, rate, months)
+        return f"Итог: {money(total)} {currency}\nПроценты: {money(interest)} {currency}"
+    payment, total, extra = loan(amount, rate, months)
+    return (
+        f"Платёж в месяц: {money(payment)} {currency}\n"
+        f"Всего: {money(total)} {currency}\nПереплата: {money(extra)} {currency}"
+    )
 
 
 def build_app(token):
